@@ -31,7 +31,7 @@ header {
     color: white;
 
     text-align: center;
-    padding: 18px 20px;
+    padding: 12px 20px;
 
     box-shadow: 0 5px 20px rgba(0,0,0,0.15);
 }
@@ -124,12 +124,7 @@ p {
 }
 
 /* ===== SKILLS ===== */
-#skills ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    list-style: none;
-}
+
 
 #skills li {
     background: linear-gradient(135deg, #6a11cb, #2575fc);
@@ -317,7 +312,7 @@ footer {
 @media (max-width: 768px) {
 
     header h1 {
-        font-size: 1.5rem;
+        font-size: 1.6rem;
     }
 
     header p {
@@ -369,4 +364,94 @@ footer {
 .resume-btn:hover {
     transform: scale(1.02);
     opacity: 0.95;
+}
+section {
+    scroll-margin-top: 110px;
+}
+
+html {
+    scroll-padding-top: 110px;
+}
+
+
+/* ===== HERO SECTION ===== */
+
+.tagline {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.hero-buttons {
+    margin-top: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    margin: 5px;
+
+    background: white;
+    color: #6a11cb;
+
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* ===== CERTIFICATIONS ===== */
+
+#certifications ul {
+    list-style: none;
+}
+
+#certifications li {
+    margin-bottom: 12px;
+    padding-left: 28px;
+    position: relative;
+}
+
+#certifications li::before {
+    content: "🏆";
+    position: absolute;
+    left: 0;
+}
+
+/* ===== CONTACT INTRO ===== */
+
+.contact-intro {
+    margin-bottom: 20px;
+    color: #555;
+}
+
+/* ===== SKILL GRID ===== */
+
+#skills ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+/* ===== ANIMATION ===== */
+
+section {
+    animation: fadeInUp 0.7s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

@@ -1,27 +1,36 @@
 document.addEventListener("DOMContentLoaded", () => {
+
+    // ===== Contact Form =====
     const form = document.getElementById("contact-form");
 
-    form.addEventListener("submit", async (e) => {
-        e.preventDefault();
+    if (form) {
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
 
-        const formData = new FormData(form);
+            const formData = new FormData(form);
 
-        try {
-            const response = await fetch(form.action, {
-                method: "POST",
-                body: formData
-            });
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: formData
+                });
 
-            if (response.ok) {
-                document.getElementById("success-message").style.display = "block";
-                form.reset();
+                if (response.ok) {
+                    const successMessage =
+                        document.getElementById("success-message");
 
-                setTimeout(() => {
-                    document.getElementById("success-message").style.display = "none";
-                }, 3000);
+                    successMessage.style.display = "block";
+
+                    form.reset();
+
+                    setTimeout(() => {
+                        successMessage.style.display = "none";
+                    }, 3000);
+                }
+            } catch (error) {
+                alert("Failed to send message. Please try again.");
             }
-        } catch (error) {
-            alert("Failed to send message.");
-        }
-    });
+        });
+    }
+
 });
